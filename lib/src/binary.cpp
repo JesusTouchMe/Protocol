@@ -14,25 +14,25 @@ namespace protocol {
         return mBuffer;
     }
 
-    Expected<int8_t> BinaryReader::readS8() {
+    Expected<int8_t> BinaryReader::readI8() {
         auto u = readU8();
         if (u.hasError()) return std::move(u).takeError();
         return static_cast<int8_t>(u.value());
     }
 
-    Expected<int16_t> BinaryReader::readS16() {
+    Expected<int16_t> BinaryReader::readI16() {
         auto u = readU16();
         if (u.hasError()) return std::move(u).takeError();
         return static_cast<int16_t>(u.value());
     }
 
-    Expected<int32_t> BinaryReader::readS32() {
+    Expected<int32_t> BinaryReader::readI32() {
         auto u = readU32();
         if (u.hasError()) return std::move(u).takeError();
         return static_cast<int32_t>(u.value());
     }
 
-    Expected<int64_t> BinaryReader::readS64() {
+    Expected<int64_t> BinaryReader::readI64() {
         auto u = readU64();
         if (u.hasError()) return std::move(u).takeError();
         return static_cast<int64_t>(u.value());
@@ -97,19 +97,19 @@ namespace protocol {
         return writeUIntBE<uint64_t>(v);
     }
 
-    Expected<void> BinaryWriter::writeS8(int8_t v) {
+    Expected<void> BinaryWriter::writeI8(int8_t v) {
         return writeU8(static_cast<uint8_t>(v));
     }
 
-    Expected<void> BinaryWriter::writeS16(int16_t v) {
+    Expected<void> BinaryWriter::writeI16(int16_t v) {
         return writeU16(static_cast<uint16_t>(v));
     }
 
-    Expected<void> BinaryWriter::writeS32(int32_t v) {
+    Expected<void> BinaryWriter::writeI32(int32_t v) {
         return writeU32(static_cast<uint32_t>(v));
     }
 
-    Expected<void> BinaryWriter::writeS64(int64_t v) {
+    Expected<void> BinaryWriter::writeI64(int64_t v) {
         return writeU64(static_cast<uint64_t>(v));
     }
 

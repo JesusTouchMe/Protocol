@@ -36,10 +36,10 @@ int main() {
     auto u32 = br.readU32(); assert(u32.hasValue() && u32.value() == 0x01234567u);
     auto u64 = br.readU64(); assert(u64.hasValue() && u64.value() == 0x0123456789ABCDEFull);
 
-    auto s8 = br.readS8();  assert(s8.hasValue() && s8.value() == -5);
-    auto s16 = br.readS16(); assert(s16.hasValue() && s16.value() == -1234);
-    auto s32 = br.readS32(); assert(s32.hasValue() && s32.value() == -12345678);
-    auto s64 = br.readS64(); assert(s64.hasValue() && s64.value() == -1234567890123ll);
+    auto s8 = br.readI8();  assert(s8.hasValue() && s8.value() == -5);
+    auto s16 = br.readI16(); assert(s16.hasValue() && s16.value() == -1234);
+    auto s32 = br.readI32(); assert(s32.hasValue() && s32.value() == -12345678);
+    auto s64 = br.readI64(); assert(s64.hasValue() && s64.value() == -1234567890123ll);
 
     auto rf = br.readF32(); assert(rf.hasValue());
     auto rg = br.readF64(); assert(rg.hasValue());

@@ -16,10 +16,10 @@ namespace protocol {
         const ChannelBuffer& buffer() const; // why would you ever have a const BinaryReader?
 
         // wrappers for the peek + consume calls of the buffer
-        Expected<int8_t> readS8();
-        Expected<int16_t> readS16();
-        Expected<int32_t> readS32();
-        Expected<int64_t> readS64();
+        Expected<int8_t> readI8();
+        Expected<int16_t> readI16();
+        Expected<int32_t> readI32();
+        Expected<int64_t> readI64();
 
         Expected<uint8_t> readU8();
         Expected<uint16_t> readU16();
@@ -65,10 +65,10 @@ namespace protocol {
 
         Expected<void> writeBytes(std::span<const byte> bytes);
 
-        Expected<void> writeS8(int8_t v);
-        Expected<void> writeS16(int16_t v);
-        Expected<void> writeS32(int32_t v);
-        Expected<void> writeS64(int64_t v);
+        Expected<void> writeI8(int8_t v);
+        Expected<void> writeI16(int16_t v);
+        Expected<void> writeI32(int32_t v);
+        Expected<void> writeI64(int64_t v);
 
         Expected<void> writeU8(uint8_t v);
         Expected<void> writeU16(uint16_t v);
