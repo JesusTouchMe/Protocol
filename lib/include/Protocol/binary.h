@@ -8,6 +8,11 @@
 #include <cstdint>
 
 namespace protocol {
+    namespace constants {
+        constexpr byte SEGMENT_BITS = 0x7F;
+        constexpr byte CONTINUE_BIT = 0x80;
+    }
+
     class PROTOCOL_EXPORT BinaryReader {
     public:
         explicit BinaryReader(ChannelBuffer& buffer);
@@ -28,6 +33,12 @@ namespace protocol {
 
         Expected<float> readF32();
         Expected<double> readF64();
+
+        Expected<int32_t> readVarI32();
+        Expected<int64_t> readVarI64();
+
+        Expected<uint32_t> readVarU32();
+        Expected<uint64_t> readVarU64();
 
     private:
         ChannelBuffer& mBuffer;
@@ -77,6 +88,12 @@ namespace protocol {
 
         Expected<void> writeF32(float v);
         Expected<void> writeF64(double v);
+
+        Expected<void> writeVarI32(int32_t v);
+        Expected<void> writeVarI64(int64_t v);
+
+        Expected<void> writeVarU32(uint32_t v);
+        Expected<void> writeVarU64(uint64_t v);
 
     private:
         ChannelWriter& mWriter;

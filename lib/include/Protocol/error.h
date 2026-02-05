@@ -24,6 +24,9 @@ namespace protocol {
         ChannelClosed,
         ChannelReadFailed,
         ChannelWriteFailed,
+
+        // parsing
+        MalformedVarInt,
     };
 
     class PROTOCOL_EXPORT Error {
